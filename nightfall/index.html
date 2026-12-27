@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2212%22%20fill%3D%22%23084637%22%2F%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2232%22%20r%3D%2227%22%20fill%3D%22%23fff1c6%22%2F%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2232%22%20r%3D%2223%22%20fill%3D%22%23086757%22%2F%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2229%22%20r%3D%2216%22%20fill%3D%22%23ff5327%22%2F%3E%3Cpath%20d%3D%22M12%2031h40v6H12zM16%2040h32v3H16z%22%20fill%3D%22%23fff1c6%22%2F%3E%3Cpath%20d%3D%22m14%2040%2010-3%209%206%209-7%2011%204v6H14Z%22%20fill%3D%22%23086757%22%2F%3E%3Cpath%20d%3D%22m20%2043%209%204%2011-6%22%20stroke%3D%22%23fff1c6%22%20stroke-width%3D%222.5%22%20fill%3D%22none%22%2F%3E%3C%2Fsvg%3E"
+    />
+    <title>末日便利店 · 自由夜行 V4.6</title>
+    <script type="module" crossorigin src="./js/index-DcBSYgmi.js"></script>
+    <link rel="modulepreload" crossorigin href="./js/world-Dkihi8Hz.js">
+    <link rel="modulepreload" crossorigin href="./js/scene-XXN3eMUg.js">
+    <link rel="modulepreload" crossorigin href="./js/map-DbfLVICc.js">
+    <link rel="stylesheet" crossorigin href="./styles/style-BWmIt3fA.css">
+  </head>
+  <body>
+    <canvas id="isle" aria-label="潮汐港 2.5D 游戏场景"></canvas>
+    <section id="hud">
+      <div id="stamp">
+        <div id="day"></div>
+        <strong id="time"></strong>
+        <div id="where"></div>
+        <button id="sky" aria-label="今日天气和预报"></button>
+      </div>
+      <button id="health" title="V 用药处理伤口和感染"></button>
+      <section id="battle" hidden>
+        <button id="push"></button
+        ><button id="strike">
+          <svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M5 21 21 3l4 1-1 5L7 23zM3 22l3 3M17 18l-3 5M21 15v5M24 12l2 4" /></svg
+          ><span>挥击<small>长按连击</small></span>
+        </button>
+      </section>
+      <div id="activity" hidden></div>
+      <div id="resources"></div>
+      <section id="supplies"><button id="stockBtn"></button><button id="ships"></button></section>
+      <section id="stealth">
+        <button id="sneak">静步</button><button id="look"><kbd>J</kbd> 回头</button>
+      </section>
+      <button id="mini" aria-label="打开潮汐港地图">
+        <canvas width="330" height="236"></canvas
+        ><span><kbd>M</kbd> <em id="miniLabel">街区地图</em> <b>↗</b></span>
+      </button>
+      <div id="mission">
+        <header><b id="guideLabel">店铺动态</b> <span id="count"></span></header>
+        <div id="firstLine" hidden></div>
+        <button id="task"></button><button id="trackedPlan" hidden></button
+        ><button id="voyage" aria-label="主岛远征"></button
+        ><button id="sector" hidden aria-label="街区清零与设防"></button
+        ><button id="endHelp" hidden>关闭指引 ×</button>
+      </div>
+      <button id="identity" aria-label="我的角色与特长" title="I 角色特长"><div id="keeper"></div></button>
+      <div id="tools">
+        <button id="workshop" title="T 生存工坊" aria-label="生存工坊"><span>工坊</span></button>
+        <button id="zoom" aria-label="切换远近视角">⛶</button
+        ><button id="menu" aria-label="暂停与说明">Ⅱ</button>
+      </div>
+      <div id="hint"></div>
+      <nav id="actions">
+        <button id="ride"><kbd>C</kbd> 骑行</button>
+        <button id="return"><kbd>H</kbd> 回店</button>
+        <button id="exit"><kbd>R</kbd> 出门</button>
+        <button id="up"><kbd>F</kbd> 楼梯</button>
+        <button id="build"><kbd>B</kbd> 布置</button>
+        <button id="night"><kbd>N</kbd> 守夜</button>
+        <button id="trade"><kbd>G</kbd> 换物</button><button id="loot"><kbd>L</kbd> 找货</button
+        ><button id="use"></button>
+      </nav>
+      <div id="layout" hidden>
+        <div id="layoutInfo"></div>
+        <button id="rotate"><kbd>Q</kbd> 转向</button><button id="abort">收回</button
+        ><button id="drop">确认摆放</button>
+      </div>
+      <div id="toast" hidden></div>
+    </section>
+    <dialog id="panel"></dialog>
+  </body>
+</html>
