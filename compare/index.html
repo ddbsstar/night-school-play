@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>末日便利店 · 青屿实机对比</title>
+<meta name="theme-color" content="#0c1213">
+<meta name="description" content="青屿双岛美术更新实机截图，拖动查看建筑、楼梯、海岸与南街的变化。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230f1b1b' rx='6'/%3E%3Cpath d='M9 26l3-13h8l3 13M9 11V9l7-5 7 5v2z' fill='%23ffcc76'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute;width:0;height:0" aria-hidden="true">
+<defs>
+<symbol viewBox="0 0 24 24" id="expand"><path d="M9 3H3v6m12-6h6v6M3 15v6h6m12-6v6h-6"/></symbol>
+<symbol viewBox="0 0 24 24" id="collapse"><path d="M3 9h6V3m12 6h-6V3M9 21v-6H3m18 0h-6v6"/></symbol>
+<symbol viewBox="0 0 24 24" id="grid"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></symbol>
+</defs>
+</svg>
+<main id="app">
+<header>
+<div class="brand"><svg viewBox="0 0 36 36" aria-hidden="true"><path d="M1 9 9 11v3L1 16zm34 0-8 2v3l8 2zM12 9l6-6 6 6zm2 2h8v5h-8zM11 17h14l-1 2H12zm3 3-1 6 9-4-.4-2zm-1.7 8 10-4 1.1 5-6 1z" fill="currentColor" stroke="none"/><path d="M3 30q4 3 8 0t8 0 8 0 6 0M8 34h20"/></svg>末日便利店<small>实机对比</small></div>
+<nav id="albums" aria-label="场景分类"></nav>
+<div class="right"><button id="full" title="全屏浏览 (F)" aria-label="全屏浏览"><svg><use href="#expand"/></svg><span>全屏浏览</span></button></div>
+</header>
+<div id="view">
+<div id="frame" class="loading" data-mode="wipe" style="--cut:40%">
+<div id="wipe" role="slider" tabindex="0" aria-label="左右拖动查看新旧画面" aria-valuemin="0" aria-valuemax="100" aria-valuenow="40"><div class="rule"><div class="grip"><svg viewBox="0 0 26 26"><path d="m9 8-5 5 5 5m8-10 5 5-5 5"/></svg></div></div></div>
+</div>
+<div id="status" class="waiting" role="status"><span>加载实机原图</span><button hidden type="button" id="retry">重新加载</button></div>
+</div>
+<div class="line">
+<div class="scene">
+<div class="mini" title="全部场景"><span class="arrows"><svg><use href="#grid"/></svg></span><select id="picker" aria-label="选择场景"></select></div>
+<button class="arrows" id="prev" aria-label="上一张" title="上一张 (←)"><svg viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></svg></button>
+<span class="nums"><strong id="num">01</strong><em>/</em><span id="total"></span></span>
+<button class="arrows" id="next" aria-label="下一张" title="下一张 (→)"><svg viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></button>
+<h1 id="title" aria-live="polite"></h1>
+<span id="detail"></span>
+</div>
+<div class="tools">
+<div class="mode" role="group" aria-label="对比方式">
+<button data-key="old" title="仅显示旧版"></button>
+<button data-key="wipe" title="拖动画面分隔线"><svg viewBox="0 0 24 24"><path d="M12 2v20m-4-2H3V4h5m8 0h5v16h-5"/><path d="m7 9-3 3 3 3m10-6 3 3-3 3"/></svg>拖动对比</button>
+<button data-key="new" title="仅显示新版"></button>
+<button data-key="side" title="旧版在左或上，新版在右或下"><svg viewBox="0 0 24 24"><rect x="2.5" y="4" width="7.5" height="16" rx="1"/><rect x="14" y="4" width="7.5" height="16" rx="1"/></svg>并排</button>
+</div>
+<span id="version" hidden></span>
+<button class="arrows mini" id="zoom" aria-label="全屏浏览"><svg><use href="#expand"/></svg></button>
+<button class="arrows" id="leave" title="退出全屏 (Esc)" aria-label="退出全屏"><svg><use href="#collapse"/></svg></button>
+</div>
+</div>
+<div id="rail" aria-label="选择画面"></div>
+</main>
+<script src="./viewer.js"></script>
+</body>
+</html>
