@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="zh-Hans"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>做题王上学篇 02 · 自愿参加</title><meta name="theme-color" content="#0d141a"><meta name="robots" content="noindex">
+<meta property="og:title" content="做题王上学篇 02 · 自愿参加"><meta property="og:image" content="https://ddbsstar.github.io/night-school-play/scholar-reel/ep2/cover-h.jpg">
+<style>
+*{box-sizing:border-box}html{color-scheme:dark}body{margin:0;background:#0d141a;color:#fff8e5;font:15px/1.5 system-ui,"PingFang SC","Microsoft YaHei",sans-serif}main{width:min(100% - 32px,990px);margin:auto;padding: max(13px,env(safe-area-inset-top)) 0 48px}a{color:inherit;text-decoration:none}header,.row,.below{display:flex;justify-content:space-between;align-items:center;gap:9px}header{color:#acbfc4;font-size:13px;margin-bottom:14px}header b{color:#77e6ce;letter-spacing:.07em}h1,h2,p,figure{margin:0}h1{letter-spacing:-.04em;font-size:clamp(23px,4vw,34px)}em{font-style:normal;color:#ffca39;margin-right:.35em;font-weight:900;font-variant-numeric:tabular-nums}nav{display:flex;gap:3px;padding:3px;border-radius:10px;background:#202f38}button{background:none;border:0;color:#c8d2d4;font:inherit;font-weight:750;cursor:pointer;padding:8px 15px;border-radius:7px;white-space:nowrap}button[aria-pressed=true]{color:#101b20;background:#ffca39}video{width:100%;aspect-ratio:16/9;max-height:77vh;max-height:77svh;display:block;object-fit:contain}#box{margin:12px auto;background:#050a0e;overflow:hidden;border-radius:12px;border:1px solid #263642;display:grid;place-items:center}#box.tall video{aspect-ratio:9/16;max-height:64vh;max-height:64svh;max-width:40vh}#box.tall{background:linear-gradient(105deg,#1c2a33,#04090d,#19262d)}.below{font-size:13px;color:#adbbbf}.below a{color:#ffca39;padding:5px 0}p{color:#a9b7be;font-size:13px;margin:5px 0 11px;line-height:1.7}h2{margin:26px 0 12px;font-size:20px}img{width:100%;display:block;border-radius:9px}section{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}figure:first-child{grid-column:1/-1}figcaption{color:#bac7cc;font-size:13px;padding:5px 1px}summary{cursor:pointer;font-size:18px;font-weight:bold;padding:17px 0}details{border-top:1px solid #27353e;margin-top:18px}
+@media(max-width:580px){section{grid-template-columns:1fr}button{padding:8px 13px}#box.tall video{max-height:62svh}h2{margin-top:18px}}@media(max-width:340px){main{width:calc(100% - 20px)}button{padding:7px 10px}}
+</style></head><body><main><header><a href="../">‹ 青屿放映室</a><b>做题王上学篇</b></header>
+<div class="row"><h1><em>02</em>自愿参加</h1><nav aria-label="播放画幅"><button id="v">竖版</button><button id="h">横版</button></nav></div>
+<div id="box"><video controls preload="none" playsinline webkit-playsinline id="film" poster="cover-v.jpg" src="ep2-v.mp4"></video></div>
+<div class="below"><span>49.5 秒 · 普通话 · 中文字幕</span><a id="direct" href="ep2-v.mp4">直接打开视频 ↗</a></div>
+<p>V10.5.1 测试存档演绎。建造过程有加速，操场预设了 128 只丧尸。配音、音乐及部分美术有 AI 辅助。</p>
+<h2>新版宣传图与实机截图</h2>
+<section id="gallery"></section><details><summary>新旧画面对比 · 4 组</summary><section id="comparisons"></section></details></main>
+<script>
+const el=id=>document.getElementById(id),m=el('film'),params=new URLSearchParams(location.search);
+let current='';
+function choose(mode){if(mode===current)return;let t=current?m.currentTime:0,play=current&&!m.paused;current=mode;m.pause();el('box').classList.toggle('tall',mode==='v');for(const k of ['h','v'])el(k).setAttribute('aria-pressed',String(k===mode));m.poster='cover-'+mode+'.jpg';m.src=el('direct').href='ep2-'+mode+'.mp4';m.preload=t?'metadata':'none';m.onloadedmetadata=()=>{if(t>0&&t<m.duration)m.currentTime=t};m.load();if(play)m.play().catch(()=>{});}
+for(const k of ['h','v'])el(k).onclick=()=>choose(k);
+choose(['h','v'].includes(params.get('dir'))?params.get('dir'):matchMedia('(orientation:portrait)').matches?'v':'h');
+const titles=['便利店 · 宣传图','南街店门','店内搜刮','自由建造','校园探索','第一晚的冷雨'];
+function add(id,src,title){el(id).insertAdjacentHTML('beforeend','<figure><a href="'+src+'"><img loading="lazy" src="'+src+'" alt="'+title+'"></a><figcaption>'+title+'</figcaption></figure>')}
+titles.forEach((t,i)=>add('gallery',i?'shot'+i+'.jpg':'banner.jpg',t));['店内','街口','建造','雨夜'].forEach((t,i)=>add('comparisons','compare'+(i+1)+'.jpg',t));
+</script></body></html>
