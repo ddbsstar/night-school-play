@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0b111c">
+<meta name="robots" content="noindex">
+<title>房子租给丧尸，我住哪儿？ · 做题王生存实况</title>
+<meta property="og:title" content="房子租给丧尸，我住哪儿？">
+<meta property="og:image" content="https://ddbsstar.github.io/night-school-play/scholar-reel/landlord/poster.jpg">
+<meta name="description" content="看房的时候说好一个人住，搬家的时候来了一户口本。">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 28% 0,#192e3d,transparent 72%),#0b111c;color:#fff8e9;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif}
+main{width:min(1040px,100%);margin:auto;min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding:max(18px,env(safe-area-inset-top)) max(22px,env(safe-area-inset-right)) max(20px,env(safe-area-inset-bottom)) max(22px,env(safe-area-inset-left))}
+header,footer,.chapter{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header{margin:4px 0 16px;font-weight:800;letter-spacing:.07em;font-size:14px}
+header i{font-style:normal;background:#86f4da;color:#101a27;display:inline-block;padding:4px 9px;margin-right:9px;transform:skew(-8deg)}
+time{font:600 14px ui-monospace,monospace;color:#aec4d1}
+.player{background:#04090e;position:relative;isolation:isolate;aspect-ratio:16/9;border-radius:12px;overflow:hidden;box-shadow:0 14px 44px #030a164d}
+video{display:block;width:100%;height:100%;object-fit:contain;position:absolute;inset:0}
+button,a{color:inherit;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+button{border:0;background:none;font:inherit}
+button:focus-visible,a:focus-visible{outline:3px solid #ffda52;outline-offset:-3px}
+#start{position:absolute;inset:0;width:100%;height:100%;background:linear-gradient(135deg,transparent 66%,#060d1a91)}
+#start span{position:absolute;bottom:5.3%;right:3%;background:#ffda52;border:2px solid #121923;box-shadow:3px 4px #121923;color:#0b111c;border-radius:100px;font-weight:900;font-size:clamp(15px,2.1vw,24px);padding:.65em 1em;display:flex;gap:.42em;align-items:center}
+#start span:before{content:"";border-left:.69em solid currentColor;border-block:.46em solid transparent}
+h1{margin:22px 0 6px;font-weight:900;line-height:1.33;letter-spacing:-.015em;font-size:clamp(23px,4.6vw,39px)}
+p{margin:0;color:#c6d4df;font-size:clamp(14px,1.68vw,17px);line-height:1.7}
+nav{display:flex;gap:8px;margin:19px 0 22px}
+.chapter{flex:1;justify-content:flex-start;border-top:3px solid #496173;padding:11px 0 3px;font-size:15px;font-weight:700;text-align:left}
+.chapter:hover,.chapter.on{border-color:#86f4da;color:#86f4da}
+.chapter time{color:inherit;font-size:12px;font-weight:500;opacity:.83}
+footer{border-top:1px solid #283848;padding-top:15px;line-height:1.7;font-size:12px;color:#90a7b8}
+footer a{flex:none;color:#b8dfed;text-underline-offset:4px}
+@media(max-width:640px){main{padding-inline:17px}header{font-size:13px}.player{margin-inline:-17px;border-radius:0}.chapter{flex-direction:column;align-items:flex-start;gap:5px;font-size:14px;line-height:1.45}footer{align-items:start}footer span{max-width:24em}nav{gap:6px}h1{margin-top:20px}}
+@media(max-height:550px) and (orientation:landscape){body{background:#000}main{width:100%;padding:0;display:block}header,footer,h1,p,nav{display:none}.player{width:100%;height:100vh;height:100dvh;border-radius:0;box-shadow:none}#start span{right:max(4%,env(safe-area-inset-right))}}
+</style></head>
+<body><main>
+<header><div><i>01</i> 做题王生存实况</div><time>02:42</time></header>
+<div class="player">
+<video playsinline webkit-playsinline controls preload="metadata" poster="poster.jpg" src="film.mp4" aria-label="做题王生存实况第一集，有声中文字幕"></video>
+<button id="start" hidden aria-label="播放本集"><span>播放</span></button>
+</div>
+<h1>房子租给丧尸，我住哪儿？</h1>
+<p>看房的时候说好一个人住，搬家的时候来了一户口本。</p>
+<nav aria-label="跳到片段">
+<button class="chapter on" data-at="0"><time>00:00</time>看房</button>
+<button class="chapter" data-at="47.4"><time>00:47</time>拆店</button>
+<button class="chapter" data-at="63.6"><time>01:04</time>盖房</button>
+<button class="chapter" data-at="100.85"><time>01:41</time>招租</button>
+<button class="chapter" data-at="131.8"><time>02:12</time>收租</button>
+</nav>
+<footer><span>《今天不上学了，但今天是世界末日》V10.5.2<br>测试存档实录，预设物资和丧尸站位。剧情演绎，AI 辅助制作及配音。</span><a href="film.mp4">直接看视频 ↗</a></footer>
+</main><script>
+const v=document.querySelector('video'),first=document.getElementById('start'),chapters=Array.from(document.querySelectorAll('nav button'));
+function show(){first.hidden=true;v.controls=true}
+function begin(t){
+ show();if(t!=null){if(v.readyState)v.currentTime=t;else v.addEventListener('loadedmetadata',()=>{v.currentTime=t},{once:true})}
+ v.muted=false;const play=v.play();if(play)play.catch(show)
+}
+v.controls=false;first.hidden=false;first.onclick=()=>begin();
+for(const b of chapters)b.onclick=()=>begin(Number(b.dataset.at));
+v.addEventListener('timeupdate',()=>{for(const [i,b] of chapters.entries())b.classList.toggle('on',v.currentTime>=+b.dataset.at&&(!chapters[i+1]||v.currentTime<+chapters[i+1].dataset.at))})
+v.addEventListener('playing',show);
+v.addEventListener('error',()=>{show();if(matchMedia('(orientation:landscape) and (max-height:550px)').matches){document.querySelector('footer').style.display='flex'}})
+</script></body></html>
